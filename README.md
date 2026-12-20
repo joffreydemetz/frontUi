@@ -14,18 +14,18 @@ composer require jdz/frontui
 
 ## Requirements
 
-- PHP >= 8.2
-- [`jdz/ui`](https://jdz.joffreydemetz.com/ui) ^1.0 — the shared HTML layer (image tag, content cleaning, attributes)
-- `twig/twig` ^3.0
+- PHP >= 8.2, tested on 8.2 to 8.6 (2.0.0 will require PHP 8.5: see [UPGRADE.md](UPGRADE.md))
+- [`jdz/ui`](https://jdz.joffreydemetz.com/ui) ^1.3 — the shared HTML layer (image tag, content cleaning, attributes)
+- `twig/twig` ^3.31.1
 
-The optional thumbnail mode of `jizyImg()` generates thumbnails with GD.
+The optional thumbnail mode of `jizyImg()` generates thumbnails with GD: install `ext-gd` to use it (neither package requires it).
 
 ## Contents
 
 | Namespace | Class | Role |
 |---|---|---|
 | `JDZ\FrontUi\Twig` | `FrontUiExtension` | Registers the `asset()` and `jizyImg()` Twig functions |
-| `JDZ\FrontUi\Html` | `Image`, `Helper`, `Attributes` | Backward-compatibility aliases (since 1.3.0) of `JDZ\Ui\Html\Image`, `Helper` and `Attributes` from [`jdz/ui`](https://jdz.joffreydemetz.com/ui) — new code should use the `jdz/ui` classes directly |
+| `JDZ\FrontUi\Html` | `Image`, `Helper`, `Attributes` | Deprecated aliases (since 1.3.0, deprecated in 1.5.0, removed in 2.0.0) of `JDZ\Ui\Html\Image`, `Helper` and `Attributes` from [`jdz/ui`](https://jdz.joffreydemetz.com/ui) — use the `jdz/ui` classes |
 
 What the aliased classes do (implemented in `jdz/ui`, which also ships the
 `Sanitizer`):
@@ -42,9 +42,9 @@ Rendering helpers only — no configuration object, no asset package, no
 framework kernel.
 
 - `asset(file, versionable = true)` — root-absolute URL with an optional
-  cache-busting `?v=…` query.
+  cache-busting `?v=…` query (URL-encoded, before a `#fragment`).
 - `jizyImg(src, alt, zoom = false, width = 0)` — `<img loading="lazy">` with
-  width/height of the file served (jdz/ui ≥ 1.2); `zoom` adds the `data-zoom`
+  width/height of the file served; `zoom` adds the `data-zoom`
   attribute the bundled `Modalizer.picviewer` reads to open a gallery layer;
   `width > 0` serves an on-demand cached thumbnail (`src` = thumb, `data-src` =
   original for lozad) — the attributes are then the thumb's.
@@ -74,7 +74,7 @@ $twig->addExtension(new FrontUiExtension(
 ```
 
 ```php
-use JDZ\Ui\Html\Helper;                     // JDZ\FrontUi\Html\Helper still works (alias)
+use JDZ\Ui\Html\Helper;                     // not JDZ\FrontUi\Html\Helper: deprecated, removed in 2.0.0
 
 $clean = Helper::clean($redactorContent);   // tag whitelist + FR typography
 $tidy  = Helper::cleanDom($clean);          // strip inline styles + empty nodes
@@ -82,11 +82,7 @@ $tidy  = Helper::cleanDom($clean);          // strip inline styles + empty nodes
 
 ## Changelog
 
-- **1.4.0** — README wording only.
-- **1.3.0** — The Html layer (`Image`, `Helper`, `Attributes`) moved to `jdz/ui`; `JDZ\FrontUi\Html\*` kept as aliases.
-- **1.2.0** — Image fallback (`fallbackSrc`).
-- **1.1.0** — Opt-in on-demand thumbnail mode (`jizyImg` width).
-- **1.0.0** — Initial release.
+See [CHANGELOG.md](CHANGELOG.md); [UPGRADE.md](UPGRADE.md) lists what 2.0.0 changes.
 
 ## License
 

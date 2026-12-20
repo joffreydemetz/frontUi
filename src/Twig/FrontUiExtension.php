@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace JDZ\FrontUi\Twig;
 
-use JDZ\FrontUi\Html\Image;
+use JDZ\Ui\Html\Image;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -26,6 +26,13 @@ class FrontUiExtension extends AbstractExtension
 {
     private Image $image;
 
+    /**
+     * @param string $publicPath   the web root: asset() URLs are relative to it, images are looked up under it
+     * @param string $assetVersion appended to versionable asset() URLs as ?v=…; '' appends nothing
+     * @param string $thumbsDir    the thumbnail cache folder, under the public path
+     * @param int    $cacheLife    seconds a thumbnail is kept; 0: until its source changes
+     * @param string $fallbackSrc  the image rendered for a missing source; '' renders the source as given
+     */
     public function __construct(
         private string $publicPath,
         private string $assetVersion = '',
@@ -37,6 +44,11 @@ class FrontUiExtension extends AbstractExtension
         $this->image = new Image($this->publicPath, $thumbsDir, $cacheLife, $fallbackSrc);
     }
 
+    /**
+     * `asset()` and `jizyImg()`; jizyImg's output is HTML-safe, so a template does not escape it.
+     *
+     * @return list<TwigFunction>
+     */
     public function getFunctions(): array
     {
         return [
@@ -47,14 +59,21 @@ class FrontUiExtension extends AbstractExtension
 
     /**
      * Root-absolute URL for a file under the web root, with an optional
-     * cache-busting ?v=… query.
+     * cache-busting ?v=… query: URL-encoded, after an existing query, before a fragment.
      */
     public function asset(string $file, bool $versionable = true): string
     {
         $url = '/' . ltrim($file, '/');
 
         if ($versionable && '' !== $this->assetVersion) {
-            $url .= (str_contains($url, '?') ? '&' : '?') . 'v=' . $this->assetVersion;
+            // the version goes before a fragment: after it, the browser never sends it
+            $fragment = '';
+            if (false !== ($hash = strpos($url, '#'))) {
+                $fragment = substr($url, $hash);
+                $url = substr($url, 0, $hash);
+            }
+
+            $url .= (str_contains($url, '?') ? '&' : '?') . 'v=' . rawurlencode($this->assetVersion) . $fragment;
         }
 
         return $url;
@@ -62,7 +81,9 @@ class FrontUiExtension extends AbstractExtension
 
     /**
      * Native lazy <img>. When $zoom is true the picviewer gallery attribute is
-     * added. When $width > 0 an on-demand thumbnail is generated/served.
+     * added. When $width > 0 an on-demand thumbnail is generated/served. The markup
+     * is jdz/ui's Html\Image: a missing source (a NUL byte or a `..` segment included)
+     * renders the fallback.
      */
     public function jizyImg(string $src, string $alt = '', bool $zoom = false, int $width = 0): string
     {
