@@ -12,6 +12,4 @@ namespace JDZ\FrontUi\Html;
  *
  * @author Joffrey Demetz <joffrey.demetz@gmail.com>
  */
-class Attributes extends \JDZ\Ui\Html\Attributes
-{
-}
+class Attributes extends \JDZ\Ui\Html\Attributes {}

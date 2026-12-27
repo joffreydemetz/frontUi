@@ -12,6 +12,4 @@ namespace JDZ\FrontUi\Html;
  *
  * @author Joffrey Demetz <joffrey.demetz@gmail.com>
  */
-abstract class Helper extends \JDZ\Ui\Html\Helper
-{
-}
+abstract class Helper extends \JDZ\Ui\Html\Helper {}

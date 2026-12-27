@@ -74,13 +74,13 @@ class FrontUiExtensionTest extends TestCase
     {
         $html = self::render(
             new FrontUiExtension($this->publicDir() . '/', '3'),
-            '{{ asset("css/site.css") }}|{{ jizyImg("img/wide.png", "Wide", true) }}'
+            '{{ asset("css/site.css") }}|{{ jizyImg("img/wide.png", "Wide", true) }}',
         );
 
         // jizyImg is HTML-safe: its <img> is not escaped by the template
         $this->assertSame(
             '/css/site.css?v=3|<img src="/img/wide.png" alt="Wide" width="4" height="2" loading="lazy" data-orientation="landscape" data-zoom="/img/wide.png" />',
-            $html
+            $html,
         );
     }
 
@@ -90,7 +90,7 @@ class FrontUiExtensionTest extends TestCase
 
         $this->assertSame(
             '<img src="/img/missing-fallback.png" alt="Gone" loading="lazy" />',
-            $extension->jizyImg('img/gone.png', 'Gone')
+            $extension->jizyImg('img/gone.png', 'Gone'),
         );
     }
 
@@ -101,7 +101,7 @@ class FrontUiExtensionTest extends TestCase
 
         $this->assertSame(
             '<img src="/img/missing-fallback.png" alt="Bad" loading="lazy" />',
-            $extension->jizyImg("img/wide.png\0.jpg", 'Bad')
+            $extension->jizyImg("img/wide.png\0.jpg", 'Bad'),
         );
     }
 }
