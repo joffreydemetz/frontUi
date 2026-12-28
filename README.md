@@ -14,9 +14,9 @@ composer require jdz/frontui
 
 ## Requirements
 
-- PHP >= 8.2, tested on 8.2 to 8.6 (2.0.0 will require PHP 8.5: see [UPGRADE.md](UPGRADE.md))
-- [`jdz/ui`](https://jdz.joffreydemetz.com/ui) ^1.3 — the shared HTML layer (image tag, content cleaning, attributes)
-- `twig/twig` ^3.31.1
+- PHP >= 8.5, tested on 8.5 and 8.6; on PHP 8.2 to 8.4, use `^1.5`
+- [`jdz/ui`](https://jdz.joffreydemetz.com/ui) ^2.0 — the shared HTML layer (image tag, content cleaning, attributes)
+- `twig/twig` ^3.32.1
 
 The optional thumbnail mode of `jizyImg()` generates thumbnails with GD: install `ext-gd` to use it (neither package requires it).
 
@@ -25,16 +25,9 @@ The optional thumbnail mode of `jizyImg()` generates thumbnails with GD: install
 | Namespace | Class | Role |
 |---|---|---|
 | `JDZ\FrontUi\Twig` | `FrontUiExtension` | Registers the `asset()` and `jizyImg()` Twig functions |
-| `JDZ\FrontUi\Html` | `Image`, `Helper`, `Attributes` | Deprecated aliases (since 1.3.0, deprecated in 1.5.0, removed in 2.0.0) of `JDZ\Ui\Html\Image`, `Helper` and `Attributes` from [`jdz/ui`](https://jdz.joffreydemetz.com/ui) — use the `jdz/ui` classes |
 
-What the aliased classes do (implemented in `jdz/ui`, which also ships the
-`Sanitizer`):
-
-- `Image` builds a native-lazy, picviewer-ready `<img>` tag.
-- `Helper` sanitises / normalises WYSIWYG content for front display (`clean()`,
-  `cleanDom()`); `cleanBlocks()` / `cleanLinks()` hooks let a subclass inject
-  its own transforms.
-- `Attributes` parses / merges HTML tag attribute strings.
+The HTML classes behind it (`Image`, `Helper`, `Attributes`, `Sanitizer`) are in
+[`jdz/ui`](https://jdz.joffreydemetz.com/ui).
 
 ## Scope
 
@@ -74,15 +67,16 @@ $twig->addExtension(new FrontUiExtension(
 ```
 
 ```php
-use JDZ\Ui\Html\Helper;                     // not JDZ\FrontUi\Html\Helper: deprecated, removed in 2.0.0
+use JDZ\Ui\Html\Helper;
+use JDZ\Ui\Html\Sanitizer;
 
 $clean = Helper::clean($redactorContent);   // tag whitelist + FR typography
-$tidy  = Helper::cleanDom($clean);          // strip inline styles + empty nodes
+$tidy  = Sanitizer::clean($clean);          // strip inline styles + empty nodes
 ```
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md); [UPGRADE.md](UPGRADE.md) lists what 2.0.0 changes.
+See [CHANGELOG.md](CHANGELOG.md); [UPGRADE.md](UPGRADE.md) to move from 1.x to 2.0.0.
 
 ## License
 

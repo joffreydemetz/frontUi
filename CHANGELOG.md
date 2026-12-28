@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0 — 2026-12-28
+
+Requires PHP 8.5 (tested on 8.5 and 8.6), `jdz/ui ^2.0` and `twig/twig ^3.32.1`, the release that fixes Twig's latest advisories. `asset()` and `jizyImg()` give the same output as 1.5.0.
+
+- Removed: the aliases `JDZ\FrontUi\Html\Attributes`, `Helper` and `Image`, deprecated since 1.5.0. See [UPGRADE.md](UPGRADE.md).
+- `FrontUiExtension` is `final`.
+- PHPUnit 13.
+
 ## 1.5.0 — 2026-12-20
 
 PHP 8.2 to 8.6 compatibility; still `php >=8.2`. Read [UPGRADE.md](UPGRADE.md) for what 2.0.0 changes.

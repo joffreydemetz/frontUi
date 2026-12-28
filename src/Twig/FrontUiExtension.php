@@ -22,9 +22,9 @@ use Twig\TwigFunction;
  *
  * @author Joffrey Demetz <joffrey.demetz@gmail.com>
  */
-class FrontUiExtension extends AbstractExtension
+final class FrontUiExtension extends AbstractExtension
 {
-    private Image $image;
+    private readonly Image $image;
 
     /**
      * @param string $publicPath   the web root: asset() URLs are relative to it, images are looked up under it
